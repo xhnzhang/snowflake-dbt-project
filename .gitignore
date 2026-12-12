@@ -1,0 +1,21 @@
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# dbt generated files
+target/
+dbt_packages/
+logs/
+
+# Local environment variables
+.env
+.env.*
+
+# dbt credentials
+profiles.yml
+
+# OS files
+.DS_Store

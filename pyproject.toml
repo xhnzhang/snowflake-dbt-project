@@ -1,0 +1,16 @@
+[project]
+name = "snowflake-dbt-project"
+version = "0.1.0"
+description = "dbt core with snowflake"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "dbt-snowflake>=1.12.6",
+]
+
+[project.scripts]
+snowflake-dbt-project = "snowflake_dbt_project:main"
+
+[build-system]
+requires = ["uv_build>=0.13.14,<0.14.0"]
+build-backend = "uv_build"
