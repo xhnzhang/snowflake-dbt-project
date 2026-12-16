@@ -54,7 +54,7 @@ SELECT
     actual,
     actual - budget AS variance,
     CASE WHEN budget IS NULL OR budget = 0 OR actual IS NULL THEN NULL
-         ELSE actual / budget
+         ELSE ROUND(actual / budget * 100, 1)
     END AS percent_of_budget_used,
     year_status
 FROM joined

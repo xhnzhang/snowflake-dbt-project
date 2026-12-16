@@ -26,4 +26,4 @@ SELECT
     TRY_TO_TIMESTAMP(data_as_of, 'YYYY/MM/DD HH:MI:SS PM') AS data_as_of,
     TRY_TO_TIMESTAMP(data_loaded_at, 'YYYY/MM/DD HH:MI:SS PM') AS data_loaded_at
 FROM {{ source('sf_controller_raw', 'raw_budget') }}
-WHERE LOWER(TRIM(revenue_or_spending)) = 'budget'
+WHERE LOWER(TRIM(revenue_or_spending)) IN ('spending', 'revenue')

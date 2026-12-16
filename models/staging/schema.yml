@@ -12,7 +12,7 @@ models:
         tests:
           - not_null
           - accepted_values:
-              values: ['budget']
+              values: ['spending', 'revenue']
 
       - name: organization_group_code
         tests:
