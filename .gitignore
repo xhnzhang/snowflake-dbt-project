@@ -19,3 +19,8 @@ profiles.yml
 
 # OS files
 .DS_Store
+.venv/
+target/
+logs/
+dbt_packages/
+*.csv

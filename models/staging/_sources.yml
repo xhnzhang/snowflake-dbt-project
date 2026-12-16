@@ -1,0 +1,9 @@
+sources:
+  - name: sf_controller_raw
+    database: ANALYTICS_DEV
+    schema: SF_CONTROLLER_RAW
+    description: "SF Controller raw tables"
+    tables:
+      - name: raw_budget
+      - name: raw_spending_revenue
+

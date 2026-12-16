@@ -1,0 +1,37 @@
+version: 2
+
+models:
+  - name: int_budget_vs_actual_joined
+    description: "Joined budget vs actual at fiscal_year + org + dept + program + revenue_or_spending grain. program_code NULL is mapped to UNKNOWN."
+    columns:
+      - name: fiscal_year
+        tests:
+          - not_null
+
+      - name: organization_group_code
+        tests:
+          - not_null
+
+      - name: department_code
+        tests:
+          - not_null
+
+      - name: program_code
+        tests:
+          - not_null
+
+      - name: revenue_or_spending
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['budget', 'spending', 'revenue']
+
+      - name: year_status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['both', 'budget_only', 'actual_only']
+
+      # percent is NULL when budget is NULL / 0 / actual is NULL,
+      # so no not_null test is applied.
+      - name: percent_of_budget_used

@@ -1,0 +1,69 @@
+version: 2
+
+models:
+  - name: dim_organization
+    columns:
+      - name: organization_group_code
+        tests:
+          - not_null
+
+      - name: department_code
+        tests:
+          - not_null
+
+      - name: program_code
+        tests:
+          - not_null
+
+  - name: fct_budget_vs_actual
+    columns:
+      - name: fiscal_year
+        tests:
+          - not_null
+
+      - name: program_code
+        tests:
+          - not_null
+
+      - name: year_status
+        tests:
+          - accepted_values:
+              values: ['both', 'budget_only', 'actual_only']
+
+      - name: organization_group_code
+        tests:
+          - relationships:
+              to: ref('dim_organization')
+              field: organization_group_code
+
+      - name: department_code
+        tests:
+          - relationships:
+              to: ref('dim_organization')
+              field: department_code
+
+  - name: mart_department_over_under_fy2026
+    description: "FY2026 department over/under, Top 5 over + Top 5 under by percent_of_budget_used. percent is in % with 1 decimal."
+    columns:
+      - name: department_code
+        tests:
+          - not_null
+          - unique
+
+      - name: over_under_flag
+        tests:
+          - accepted_values:
+              values: ['most_over', 'most_under']
+
+      - name: total_budget
+        tests:
+          - not_null
+
+  - name: mart_budget_vs_actual_yearly
+    description: "Yearly budget vs actual, FY2023-FY2026, for trend."
+    columns:
+      - name: fiscal_year
+        tests:
+          - not_null
+          - accepted_values:
+              values: [2023, 2024, 2025, 2026]
